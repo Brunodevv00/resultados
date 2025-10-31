@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório - Pesquisa de Campo do Bairro</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .chart-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            position: relative;
+            height: 400px;
+        }
+        
+        .insights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card h3 {
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3 i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .highlight {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .methodology {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Relatório da Pesquisa de Campo</h1>
+            <p>Projeto Transformação: Soluções Criativas para o Bairro</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>Análise dos Dados Coletados</h2>
+            <p>Este relatório apresenta os resultados da pesquisa de campo realizada com moradores do bairro, com o objetivo de identificar problemas e oportunidades de melhoria na infraestrutura, serviços, segurança e mobilidade urbana.</p>
+            <p>A pesquisa contou com a participação de <strong>15 moradores</strong> de diferentes perfis, permitindo uma visão abrangente das necessidades da comunidade.</p>
+        </section>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value">15</div>
+                <div class="stat-label">Entrevistados</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">60%</div>
+                <div class="stat-label">Residentes há mais de 6 anos</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">73%</div>
+                <div class="stat-label">Avaliam segurança como boa</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">87%</div>
+                <div class="stat-label">Querem mais câmeras/policiamento</div>
+            </div>
+        </div>
+        
+        <section>
+            <h2>Perfil dos Entrevistados</h2>
+            <div class="chart-container">
+                <canvas id="demographicsChart"></canvas>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Avaliação da Infraestrutura</h2>
+            <div class="chart-container">
+                <canvas id="infrastructureChart"></canvas>
+            </div>
+            
+            <div class="insights">
+                <div class="card">
+                    <h3>Pontos Fortes</h3>
+                    <ul>
+                        <li>Iluminação pública bem avaliada</li>
+                        <li>Abastecimento de água satisfatório</li>
+                        <li>Coleta de lixo em geral funciona bem</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Pontos Críticos</h3>
+                    <ul>
+                        <li>Ruas e calçadas em más condições</li>
+                        <li>Esgotamento sanitário precário</li>
+                        <li>Falta de manutenção nas áreas verdes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Segurança no Bairro</h2>
+            <div class="chart-container">
+                <canvas id="securityChart"></canvas>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>87% dos entrevistados</strong> acreditam que câmeras de segurança e maior policiamento melhorariam a segurança no bairro.</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Serviços e Lazer</h2>
+            <div class="chart-container">
+                <canvas id="servicesChart"></canvas>
+            </div>
+            
+            <div class="insights">
+                <div class="card">
+                    <h3>Oferta de Serviços Básicos</h3>
+                    <p>Avaliação mista, com tendência para regular a ruim. Faltam estabelecimentos como farmácias e postos de saúde no bairro.</p>
+                </div>
+                <div class="card">
+                    <h3>Áreas de Lazer</h3>
+                    <p>67% dos entrevistados afirmam que não há locais de lazer no bairro. Os que existem precisam de melhorias na estrutura e segurança.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Mobilidade Urbana</h2>
+            <div class="chart-container">
+                <canvas id="mobilityChart"></canvas>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Principais meios de deslocamento:</strong> Moto (47%), A pé (20%), Carro próprio (13%), Carona (13%), Aplicativo (7%)</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Principais Sugestões dos Moradores</h2>
+            <div class="chart-container">
+                <canvas id="suggestionsChart"></canvas>
+            </div>
+            
+            <div class="insights">
+                <div class="card">
+                    <h3>Melhorias mais citadas</h3>
+                    <ol>
+                        <li>Melhorar infraestrutura (ruas, calçadas, esgoto)</li>
+                        <li>Aumentar a segurança (câmeras, policiamento)</li>
+                        <li>Criar áreas de lazer (academias, praças)</li>
+                        <li>Implantar transporte público</li>
+                        <li>Melhorar iluminação pública</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        
+        <section class="methodology">
+            <h2>Metodologia da Pesquisa</h2>
+            <p>A pesquisa foi realizada através de formulários aplicados pessoalmente com moradores do bairro, abrangendo diferentes faixas etárias, gêneros e tempo de residência. Os dados foram coletados em outubro de 2025 e processados para esta análise.</p>
+            <p><strong>Amostra:</strong> 15 entrevistados | <strong>Margem de erro:</strong> Não calculada para amostra não probabilística</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Relatório gerado com base na Pesquisa de Campo - Projeto Transformação</p>
+            <p>© 2025 - Soluções Criativas para o Bairro</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados baseados na análise das respostas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gráfico de Demografia
+            const demographicsCtx = document.getElementById('demographicsChart').getContext('2d');
+            new Chart(demographicsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['15-20 anos', '21-29 anos', '30-39 anos', '40-49 anos', '50-59 anos', '60+'],
+                    datasets: [{
+                        label: 'Distribuição por Idade',
+                        data: [2, 4, 2, 1, 4, 2],
+                        backgroundColor: '#3498db',
+                        borderColor: '#2980b9',
+                        borderWidth: 1
+                    }, {
+                        label: 'Distribuição por Gênero',
+                        data: [9, 6],
+                        backgroundColor: ['#e74c3c', '#3498db'],
+                        borderColor: ['#c0392b', '#2980b9'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Perfil Demográfico dos Entrevistados'
+                        }
+                    }
+                }
+            });
+            
+            // Gráfico de Infraestrutura
+            const infrastructureCtx = document.getElementById('infrastructureChart').getContext('2d');
+            new Chart(infrastructureCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Ruas/Calçadas', 'Iluminação', 'Água', 'Coleta de Lixo', 'Esgoto'],
+                    datasets: [{
+                        label: 'Avaliação da Infraestrutura',
+                        data: [2.3, 3.8, 3.7, 3.5, 2.4],
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        borderColor: '#3498db',
+                        pointBackgroundColor: '#3498db',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#3498db'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 1,
+                            suggestedMax: 5,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    const labels = ['Péssima', 'Ruim', 'Regular', 'Boa', 'Excelente'];
+                                    return labels[value-1] || '';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Avaliação Média por Item de Infraestrutura (Escala 1-5)'
+                        }
+                    }
+                }
+            });
+            
+            // Gráfico de Segurança
+            const securityCtx = document.getElementById('securityChart').getContext('2d');
+            new Chart(securityCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Muito Segura', 'Segura', 'Neutra', 'Insegura', 'Muito Insegura'],
+                    datasets: [{
+                        data: [5, 6, 2, 1, 1],
+                        backgroundColor: [
+                            '#2ecc71',
+                            '#3498db',
+                            '#f39c12',
+                            '#e74c3c',
+                            '#c0392b'
+                        ],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Percepção de Segurança no Bairro'
+                        }
+                    }
+                }
+            });
+            
+            // Gráfico de Serviços e Lazer
+            const servicesCtx = document.getElementById('servicesChart').getContext('2d');
+            new Chart(servicesCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Excelente', 'Boa', 'Regular', 'Ruim', 'Péssima'],
+                    datasets: [{
+                        label: 'Avaliação dos Serviços Básicos',
+                        data: [2, 2, 4, 4, 1],
+                        backgroundColor: '#9b59b6',
+                        borderColor: '#8e44ad',
+                        borderWidth: 1
+                    }, {
+                        label: 'Existência de Locais de Lazer',
+                        data: [0, 0, 0, 0, 0], // Dados fictícios para ilustrar
+                        backgroundColor: 'rgba(231, 76, 60, 0.7)',
+                        borderColor: '#c0392b',
+                        borderWidth: 1,
+                        hidden: true
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Avaliação dos Serviços Básicos Disponíveis'
+                        }
+                    }
+                }
+            });
+            
+            // Gráfico de Mobilidade
+            const mobilityCtx = document.getElementById('mobilityChart').getContext('2d');
+            new Chart(mobilityCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Moto', 'A pé', 'Carro próprio', 'Carona', 'Aplicativo'],
+                    datasets: [{
+                        data: [7, 3, 2, 2, 1],
+                        backgroundColor: [
+                            '#3498db',
+                            '#2ecc71',
+                            '#e74c3c',
+                            '#f39c12',
+                            '#9b59b6'
+                        ],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Meios de Deslocamento Utilizados'
+                        }
+                    }
+                }
+            });
+            
+            // Gráfico de Sugestões
+            const suggestionsCtx = document.getElementById('suggestionsChart').getContext('2d');
+            new Chart(suggestionsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Infraestrutura', 'Segurança', 'Áreas de Lazer', 'Transporte', 'Iluminação', 'Saúde'],
+                    datasets: [{
+                        label: 'Número de Menções',
+                        data: [8, 6, 4, 4, 3, 2],
+                        backgroundColor: [
+                            'rgba(52, 152, 219, 0.7)',
+                            'rgba(231, 76, 60, 0.7)',
+                            'rgba(46, 204, 113, 0.7)',
+                            'rgba(155, 89, 182, 0.7)',
+                            'rgba(241, 196, 15, 0.7)',
+                            'rgba(230, 126, 34, 0.7)'
+                        ],
+                        borderColor: [
+                            '#3498db',
+                            '#e74c3c',
+                            '#2ecc71',
+                            '#9b59b6',
+                            '#f1c40f',
+                            '#e67e22'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Principais Sugestões de Melhoria'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
